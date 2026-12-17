@@ -93,20 +93,22 @@
       border-left: 2px solid var(--rule);
       padding-left: 0.85rem;
     }
+    /* Title on the left wraps within its own space; date stays right-aligned */
     .row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 1.25rem;
     }
-    .title { font-weight: 600; }
+    .title { font-weight: 600; flex: 1 1 auto; min-width: 0; }
     .when {
+      flex: 0 0 auto;
       font-family: var(--sans);
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent);
       white-space: nowrap;
+      text-align: right;
     }
     .meta {
       display: block;
@@ -126,6 +128,7 @@
     @media (max-width: 560px) {
       .intro { flex-direction: column; align-items: flex-start; }
       .row { flex-direction: column; gap: 0; }
+      .when { text-align: left; }
     }
   </style>
 </head>
