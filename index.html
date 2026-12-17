@@ -7,11 +7,13 @@
   <meta name="description" content="Alexandra Casison — mixed-methods population health scholar, PhD candidate in Demography & Sociology at the University of Pennsylvania.">
   <style>
     :root {
-      --text: #222;
-      --muted: #666;
-      --accent: #1f4e79;
-      --rule: #e3e3e3;
-      --bg: #fff;
+      --text: #1f1f1f;
+      --muted: #6b6b6b;
+      --accent: #1f4e79;   /* navy: headings, institutions, dates */
+      --accent2: #a24a2c;  /* terracotta: your roles */
+      --rule: #dfe5ec;
+      --bg: #fcfbf8;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,72 +24,107 @@
       font-size: 17px;
       line-height: 1.65;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
 
-    /* Header with photo */
-    .intro {
-      display: flex;
-      gap: 1.75rem;
-      align-items: center;
-      margin-bottom: 2.5rem;
+    /* Links (underlined so they don't rely on color alone) */
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+    nav a { text-decoration: none; }
+
+    /* Header */
+    .intro { display: flex; gap: 1.75rem; align-items: center; margin-bottom: 2.5rem; }
     .headshot {
-      width: 150px;
-      height: 150px;
+      width: 150px; height: 150px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px var(--rule);
     }
-    h1 { font-size: 2.1rem; margin: 0 0 0.3rem; font-weight: normal; }
+    h1 { font-size: 2.2rem; margin: 0 0 0.2rem; font-weight: normal; color: var(--accent); }
     .tagline { color: var(--muted); margin: 0 0 0.6rem; font-style: italic; }
-    .contact {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 0.9rem;
-      margin: 0 0 1rem;
-    }
+    .contact { font-family: var(--sans); font-size: 0.9rem; margin: 0 0 1rem; }
     nav a, .links a {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--sans);
       font-size: 0.85rem;
+      font-weight: 600;
       margin-right: 1.1rem;
     }
-    @media (max-width: 560px) {
-      .intro { flex-direction: column; align-items: flex-start; }
-    }
 
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    section { margin-top: 2.75rem; }
+    /* Headings */
+    section { margin-top: 3rem; }
     h2 {
-      font-size: 1.3rem;
+      font-size: 1.45rem;
       font-weight: normal;
-      border-bottom: 1px solid var(--rule);
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
       padding-bottom: 0.3rem;
-      margin: 0 0 1.1rem;
+      margin: 0 0 1.2rem;
     }
-    h3 { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; }
+    h3 { font-size: 1.1rem; margin: 1.8rem 0 0.7rem; color: var(--text); }
     h4 {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 1.4rem 0 0.5rem;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 1.5rem 0 0.6rem;
     }
-    .diss-title { font-style: italic; font-size: 1.1rem; margin: 0 0 0.8rem; }
+    .diss-title { font-style: italic; font-size: 1.12rem; margin: 0 0 0.8rem; color: var(--accent); }
+
+    /* Bulleted lists */
     ul { padding-left: 1.2rem; }
     li { margin-bottom: 0.45rem; }
+    li::marker { color: var(--accent); }
+
+    /* Entry lists (no bullets) */
     ul.plain { list-style: none; padding: 0; }
-    ul.plain li { margin-bottom: 0.9rem; line-height: 1.45; }
+    ul.plain li {
+      margin-bottom: 0.95rem;
+      line-height: 1.45;
+      border-left: 2px solid var(--rule);
+      padding-left: 0.85rem;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 600; }
+    .when {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
     .meta {
       display: block;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--sans);
       font-size: 0.82rem;
       color: var(--muted);
+      margin-top: 0.1rem;
     }
+    .role { color: var(--accent2); font-weight: 600; }
+
     footer {
       margin-top: 3.5rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--rule);
+      border-top: 2px solid var(--accent);
+    }
+
+    @media (max-width: 560px) {
+      .intro { flex-direction: column; align-items: flex-start; }
+      .row { flex-direction: column; gap: 0; }
     }
   </style>
 </head>
@@ -130,14 +167,22 @@
     <section id="education">
       <h2>Education</h2>
       <ul class="plain">
-        <li><strong>PhD, Demography &amp; Sociology</strong> (Expected 2027)
-          <span class="meta">University of Pennsylvania</span></li>
-        <li><strong>MA, Statistics &amp; Data Science</strong> (2026)
-          <span class="meta">The Wharton School, University of Pennsylvania</span></li>
-        <li><strong>MPH, Global Health</strong> (2023)
-          <span class="meta">Rollins School of Public Health, Emory University</span></li>
-        <li><strong>BS, Global Health &amp; Human Biology</strong> (2021)
-          <span class="meta">University of California, San Diego</span></li>
+        <li>
+          <div class="row"><span class="title">PhD, Demography &amp; Sociology</span><span class="when">Expected 2027</span></div>
+          <span class="meta">University of Pennsylvania</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">MA, Statistics &amp; Data Science</span><span class="when">2026</span></div>
+          <span class="meta">The Wharton School, University of Pennsylvania</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">MPH, Global Health</span><span class="when">2023</span></div>
+          <span class="meta">Rollins School of Public Health, Emory University</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">BS, Global Health &amp; Human Biology</span><span class="when">2021</span></div>
+          <span class="meta">University of California, San Diego</span>
+        </li>
       </ul>
     </section>
 
@@ -175,16 +220,16 @@
       </p>
       <ul class="plain">
         <li>Public understanding of welfare-state policy and economic security
-          <span class="meta">Graduate Research Assistant · Annenberg Public Policy Center, University of Pennsylvania</span></li>
+          <span class="meta"><span class="role">Graduate Research Assistant</span> · Annenberg Public Policy Center, University of Pennsylvania</span></li>
         <li>Family sex communication, sexuality education, and health resource access among LGBTQ+ children and adolescents
-          <span class="meta">Graduate Research Assistant · School of Nursing, University of Pennsylvania</span></li>
+          <span class="meta"><span class="role">Graduate Research Assistant</span> · School of Nursing, University of Pennsylvania</span></li>
         <li>Caregivers&rsquo; knowledge, attitudes, and challenges in accessing oral health care for individuals with disabilities (qualitative study)
-          <span class="meta">Graduate Research Assistant · School of Dental Medicine, University of Pennsylvania</span></li>
+          <span class="meta"><span class="role">Graduate Research Assistant</span> · School of Dental Medicine, University of Pennsylvania</span></li>
         <li>HIV self-testing and PrEP implementation among transgender women in the Philippines
-          <span class="meta">Graduate Research Assistant &amp; Consultant · Rollins School of Public Health, Emory University</span></li>
+          <span class="meta"><span class="role">Graduate Research Assistant &amp; Consultant</span> · Rollins School of Public Health, Emory University</span></li>
         <!-- Check this title against your CV: "Field Scholar" (program's earlier name) vs. "Global Health Scholar" (current name) -->
         <li>Field evaluation of a culturally adapted breast cancer screening intervention among underserved women in the Cusco region of Peru
-          <span class="meta">Field Scholar · Emory Global Health Institute</span></li>
+          <span class="meta"><span class="role">Field Scholar</span> · Emory Global Health Institute</span></li>
       </ul>
     </section>
 
@@ -196,54 +241,79 @@
 
       <h4>Department of Sociology, University of Pennsylvania</h4>
       <ul class="plain">
-        <li>SOCI 1110 / HSOC 1222: Medical Sociology
-          <span class="meta">Summer Session II 2026</span></li>
+        <li>
+          <div class="row"><span class="title">SOCI 1110 / HSOC 1222: Medical Sociology</span><span class="when">Summer II 2026</span></div>
+        </li>
       </ul>
 
       <h4>Department of Biology, Emory University</h4>
       <ul class="plain">
-        <li>BIO 142L: Foundations of Modern Biology II Lab
-          <span class="meta">Spring 2023 · 2 sections</span></li>
-        <li>BIO 120L: Introduction to Cell and Molecular Biology Laboratory
-          <span class="meta">Fall 2022 · 1 section</span></li>
-        <li>BIO 142L: Foundations of Modern Biology II Lab
-          <span class="meta">Spring 2022 · 1 section</span></li>
-        <li>BIO 141L: Foundations of Modern Biology I Lab
-          <span class="meta">Fall 2021 · 2 sections</span></li>
+        <li>
+          <div class="row"><span class="title">BIO 142L: Foundations of Modern Biology II Lab</span><span class="when">Spring 2023</span></div>
+          <span class="meta">2 sections</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">BIO 120L: Introduction to Cell and Molecular Biology Laboratory</span><span class="when">Fall 2022</span></div>
+          <span class="meta">1 section</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">BIO 142L: Foundations of Modern Biology II Lab</span><span class="when">Spring 2022</span></div>
+          <span class="meta">1 section</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">BIO 141L: Foundations of Modern Biology I Lab</span><span class="when">Fall 2021</span></div>
+          <span class="meta">2 sections</span>
+        </li>
       </ul>
 
       <h3>Teaching Assistant</h3>
 
       <h4>Perelman School of Medicine, University of Pennsylvania</h4>
       <ul class="plain">
-        <li>HPR 6080: Advanced Applied Econometrics for Health Policy
-          <span class="meta">Stata Lab Instructor · Fall 2026 · Dr. Alexander Vekker</span></li>
-        <li>HPR 6040: Introduction to Biostatistics for Health Policy
-          <span class="meta">Stata Lab Instructor · Summer Session II 2026 · Dr. Wei Wang</span></li>
+        <li>
+          <div class="row"><span class="title">HPR 6080: Advanced Applied Econometrics for Health Policy</span><span class="when">Fall 2026</span></div>
+          <span class="meta"><span class="role">Stata Lab Instructor</span> · Dr. Alexander Vekker</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">HPR 6040: Introduction to Biostatistics for Health Policy</span><span class="when">Summer II 2026</span></div>
+          <span class="meta"><span class="role">Stata Lab Instructor</span> · Dr. Wei Wang</span>
+        </li>
       </ul>
 
       <h4>The Wharton School, University of Pennsylvania</h4>
       <ul class="plain">
-        <li>MGMT 7280: Navigating Difficult Conversations in Business and Beyond
-          <span class="meta">Graduate Teaching Assistant · Spring 2026 (Q4) · Dr. Katherine Klein</span></li>
-        <li>MGMT 2280: Navigating Difficult Conversations in Business and Beyond
-          <span class="meta">Graduate Teaching Assistant · Spring 2026 (Q3) · Dr. Katherine Klein</span></li>
-        <li>MGMT 2480: How to be the Boss
-          <span class="meta">Graduate Teaching Assistant · Spring 2026 (Q3) · Dr. Peter Cappelli</span></li>
+        <li>
+          <div class="row"><span class="title">MGMT 7280: Navigating Difficult Conversations in Business and Beyond</span><span class="when">Spring 2026 (Q4)</span></div>
+          <span class="meta"><span class="role">Graduate Teaching Assistant</span> · Dr. Katherine Klein</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">MGMT 2280: Navigating Difficult Conversations in Business and Beyond</span><span class="when">Spring 2026 (Q3)</span></div>
+          <span class="meta"><span class="role">Graduate Teaching Assistant</span> · Dr. Katherine Klein</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">MGMT 2480: How to be the Boss</span><span class="when">Spring 2026 (Q3)</span></div>
+          <span class="meta"><span class="role">Graduate Teaching Assistant</span> · Dr. Peter Cappelli</span>
+        </li>
       </ul>
 
       <h4>Rollins School of Public Health, Emory University</h4>
       <ul class="plain">
-        <li>GH 559: Gender and Global Health
-          <span class="meta">Graduate Teaching Assistant · Spring 2023 · Dr. Kathryn Yount</span></li>
-        <li>GH 501: Evidence-Based Global Health Policy, Programs, and Research
-          <span class="meta">Graduate Teaching Assistant · Fall 2022 · Dr. Joanne McGriff</span></li>
+        <li>
+          <div class="row"><span class="title">GH 559: Gender and Global Health</span><span class="when">Spring 2023</span></div>
+          <span class="meta"><span class="role">Graduate Teaching Assistant</span> · Dr. Kathryn Yount</span>
+        </li>
+        <li>
+          <div class="row"><span class="title">GH 501: Evidence-Based Global Health Policy, Programs, and Research</span><span class="when">Fall 2022</span></div>
+          <span class="meta"><span class="role">Graduate Teaching Assistant</span> · Dr. Joanne McGriff</span>
+        </li>
       </ul>
 
       <h4>Department of Psychology, University of California, San Diego</h4>
       <ul class="plain">
-        <li>PSYC 147: Gender
-          <span class="meta">Undergraduate Instructional Apprentice · Spring 2021 · Dr. Lauren Wong Bevand</span></li>
+        <li>
+          <div class="row"><span class="title">PSYC 147: Gender</span><span class="when">Spring 2021</span></div>
+          <span class="meta"><span class="role">Undergraduate Instructional Apprentice</span> · Dr. Lauren Wong Bevand</span>
+        </li>
       </ul>
     </section>
 
